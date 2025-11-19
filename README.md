@@ -1,6 +1,8 @@
-# Feature Flags Demo - WPC 2025
+# Feature Flags in ASP.NET Core (MVC version)
 
-Demo project for the Feature Flags session at WPC 2025.
+Demo project for my December 3rd session at WPC 2025 on Feature Flags management in ASP.NET Core (MVC version).
+
+A [Minimal APIs version](https://github.com/nicolaiarocci/FeatureFlags) is also available.
 
 ## Description
 

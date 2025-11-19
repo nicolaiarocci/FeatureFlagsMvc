@@ -1,0 +1,60 @@
+@inject Microsoft.FeatureManagement.IFeatureManager FeatureManager
+
+@{
+    ViewData["Title"] = "Feature Flags Demo";
+    var isAlfaFeatureEnabled = await FeatureManager.IsEnabledAsync("AlfaFeature");
+    var isBetaFeatureEnabled = await FeatureManager.IsEnabledAsync("BetaFeature");
+}
+
+<div class="text-center">
+    <h1 class="display-4">Feature Flags Demo</h1>
+    <p class="lead">Questa pagina mostra come utilizzare le feature flags con FeatureGateAttribute.</p>
+
+    <div class="mt-5">
+        <h3>Pagine con Feature Flags:</h3>
+        <ul class="list-group mt-3">
+            <li class="list-group-item">
+                <a asp-action="AlfaFeature" class="btn btn-primary">Alfa</a>
+                @if (isAlfaFeatureEnabled)
+                {
+                    <span class="badge bg-success ms-2">Abilitata</span>
+                    <p class="mt-2 mb-0 text-muted">Questa pagina è accessibile perché la feature "AlfaFeature" è abilitata in appsettings.json</p>
+                }
+                else
+                {
+                    <span class="badge bg-danger ms-2">Disabilitata</span>
+                    <p class="mt-2 mb-0 text-muted">Questa pagina restituirà un 404 perché la feature "AlfaFeature" è disabilitata in appsettings.json</p>
+                }
+            </li>
+            <li class="list-group-item">
+                <a asp-action="BetaFeature" class="btn btn-secondary">Beta</a>
+                @if (isBetaFeatureEnabled)
+                {
+                    <span class="badge bg-success ms-2">Abilitata</span>
+                    <p class="mt-2 mb-0 text-muted">Questa pagina è accessibile perché la feature "BetaFeature" è abilitata in appsettings.json</p>
+                }
+                else
+                {
+                    <span class="badge bg-danger ms-2">Disabilitata</span>
+                    <p class="mt-2 mb-0 text-muted">Questa pagina restituirà un 404 perché la feature "BetaFeature" è disabilitata in appsettings.json</p>
+                }
+            </li>
+            <li class="list-group-item">
+                <a asp-action="GammaFeature" class="btn btn-info">Gamma</a>
+                <span class="badge bg-warning text-dark ms-2">Rollout 50%</span>
+                <p class="mt-2 mb-0 text-muted">Questa pagina usa il <strong>PercentageFilter</strong> ed è accessibile solo al 50% degli utenti in modo casuale. Prova a cliccare: potresti vedere la pagina o ricevere un 404!</p>
+            </li>
+        </ul>
+    </div>
+
+    <div class="alert alert-info mt-5" role="alert">
+        <h5>Come funziona:</h5>
+        <ul class="text-start">
+            <li>Le feature flags sono configurate in <code>appsettings.json</code></li>
+            <li>L'attributo <code>[FeatureGate("NomeFeature")]</code> controlla l'accesso alle action del controller</li>
+            <li>Se una feature è disabilitata, l'accesso restituisce automaticamente un 404</li>
+            <li>Per abilitare/disabilitare una feature, modifica il valore in <code>appsettings.json</code></li>
+            <li>Si possono usare <strong>feature filter built-in</strong> come <code>PercentageFilter</code>, <code>TimeWindowFilter</code>, ecc.</li>
+        </ul>
+    </div>
+</div>

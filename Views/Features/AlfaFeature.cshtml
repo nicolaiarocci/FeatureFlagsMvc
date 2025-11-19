@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Alfa";
+}
+
+<div class="text-center">
+    <h1 class="display-4">✅ Alfa</h1>
+    <p class="lead">Congratulazioni! Hai accesso a questa funzionalità alfa.</p>
+
+    <div class="alert alert-success mt-4" role="alert">
+        <h5>Feature Flag: AlfaFeature</h5>
+        <p class="mb-0">Questa pagina è visibile perché la feature flag "AlfaFeature" è <strong>abilitata</strong> in appsettings.json</p>
+    </div>
+
+    <div class="mt-4">
+        <p>Questa è una dimostrazione di come usare <code>[FeatureGate("AlfaFeature")]</code> su un'action del controller.</p>
+        <p>Quando la feature è abilitata, gli utenti possono accedere normalmente a questa pagina.</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-primary mt-3">Torna all'indice</a>
+</div>

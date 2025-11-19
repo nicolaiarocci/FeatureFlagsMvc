@@ -1,0 +1,20 @@
+@{
+    ViewData["Title"] = "Beta";
+}
+
+<div class="text-center">
+    <h1 class="display-4">🚧 Beta</h1>
+    <p class="lead">Questa è una funzionalità in fase beta, disponibile solo per utenti selezionati.</p>
+
+    <div class="alert alert-warning mt-4" role="alert">
+        <h5>Feature Flag: BetaFeature</h5>
+        <p class="mb-0">Questa pagina è visibile solo quando la feature flag "BetaFeature" è <strong>abilitata</strong> in appsettings.json</p>
+    </div>
+
+    <div class="mt-4">
+        <p>Se vedi questa pagina, significa che la feature "BetaFeature" è stata abilitata.</p>
+        <p>Per abilitarla, modifica il valore da <code>false</code> a <code>true</code> in appsettings.json</p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-primary mt-3">Torna all'indice</a>
+</div>

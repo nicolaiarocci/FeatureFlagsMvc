@@ -1,21 +1,21 @@
 # Feature Flags Demo - WPC 2025
 
-Progetto demo per la sessione su Feature Flags al WPC 2025.
+Demo project for the Feature Flags session at WPC 2025.
 
-## Descrizione
+## Description
 
-Questa applicazione ASP.NET Core MVC dimostra l'utilizzo delle Feature Flags con `Microsoft.FeatureManagement.AspNetCore`, mostrando diversi scenari di utilizzo dell'attributo `[FeatureGate]` e dei feature filter built-in.
+This ASP.NET Core MVC application demonstrates the use of Feature Flags with `Microsoft.FeatureManagement.AspNetCore`, showing different scenarios using the `[FeatureGate]` attribute and built-in feature filters.
 
-## Funzionalità Dimostrate
+## Demonstrated Features
 
-### 1. Feature Flags Semplici (On/Off)
+### 1. Simple Feature Flags (On/Off)
 
-Il progetto include due feature flags semplici che possono essere abilitate o disabilitate tramite configurazione:
+The project includes two simple feature flags that can be enabled or disabled via configuration:
 
-- **AlfaFeature**: Feature flag booleana semplice (true/false)
-- **BetaFeature**: Feature flag booleana semplice (true/false)
+- **AlfaFeature**: Simple boolean feature flag (true/false)
+- **BetaFeature**: Simple boolean feature flag (true/false)
 
-Entrambe sono configurate direttamente in `appsettings.json`:
+Both are configured directly in `appsettings.json`:
 
 ```json
 "FeatureManagement": {
@@ -24,11 +24,11 @@ Entrambe sono configurate direttamente in `appsettings.json`:
 }
 ```
 
-### 2. Feature Flags con PercentageFilter
+### 2. Feature Flags with PercentageFilter
 
-Il progetto dimostra anche l'uso di feature filter built-in:
+The project also demonstrates the use of built-in feature filters:
 
-- **GammaFeature**: Utilizza il `PercentageFilter` per abilitare la feature al 50% degli utenti in modo casuale
+- **GammaFeature**: Uses the `PercentageFilter` to enable the feature for 50% of users randomly
 
 ```json
 "GammaFeature": {
@@ -43,11 +43,11 @@ Il progetto dimostra anche l'uso di feature filter built-in:
 }
 ```
 
-## Come Funziona FeatureGate
+## How FeatureGate Works
 
-### Attributo [FeatureGate]
+### [FeatureGate] Attribute
 
-L'attributo `[FeatureGate]` viene applicato alle action dei controller per controllare l'accesso in base allo stato delle feature flags:
+The `[FeatureGate]` attribute is applied to controller actions to control access based on feature flag state:
 
 ```csharp
 [FeatureGate("AlfaFeature")]
@@ -57,13 +57,13 @@ public IActionResult AlfaFeature()
 }
 ```
 
-**Comportamento:**
-- Se la feature è **abilitata**: l'utente accede normalmente alla pagina
-- Se la feature è **disabilitata**: viene restituito automaticamente un 404 (Not Found)
+**Behavior:**
+- If the feature is **enabled**: the user accesses the page normally
+- If the feature is **disabled**: a 404 (Not Found) is automatically returned
 
-### Tag Helper <feature>
+### <feature> Tag Helper
 
-Nelle view è possibile utilizzare il tag helper `<feature>` per mostrare o nascondere contenuto in base allo stato delle feature flags:
+In views you can use the `<feature>` tag helper to show or hide content based on feature flag state:
 
 ```html
 <feature name="AlfaFeature">
@@ -73,11 +73,11 @@ Nelle view è possibile utilizzare il tag helper `<feature>` per mostrare o nasc
 </feature>
 ```
 
-Il contenuto viene renderizzato solo se la feature è abilitata.
+The content is rendered only if the feature is enabled.
 
 ### IFeatureManager
 
-Nelle view Razor è possibile iniettare `IFeatureManager` per verificare dinamicamente lo stato delle feature:
+In Razor views you can inject `IFeatureManager` to dynamically check feature status:
 
 ```csharp
 @inject Microsoft.FeatureManagement.IFeatureManager FeatureManager
@@ -88,13 +88,13 @@ Nelle view Razor è possibile iniettare `IFeatureManager` per verificare dinamic
 
 @if (isAlfaFeatureEnabled)
 {
-    <span class="badge bg-success">Abilitata</span>
+    <span class="badge bg-success">Enabled</span>
 }
 ```
 
-## Configurazione
+## Configuration
 
-### 1. Registrazione dei Servizi
+### 1. Service Registration
 
 In `Program.cs`:
 
@@ -106,7 +106,7 @@ builder.Services.AddFeatureManagement()
     .AddFeatureFilter<PercentageFilter>();
 ```
 
-### 2. Registrazione Tag Helpers
+### 2. Tag Helper Registration
 
 In `Views/_ViewImports.cshtml`:
 
@@ -114,43 +114,43 @@ In `Views/_ViewImports.cshtml`:
 @addTagHelper *, Microsoft.FeatureManagement.AspNetCore
 ```
 
-## Feature Filter Built-in
+## Built-in Feature Filters
 
-Il progetto dimostra l'uso del `PercentageFilter`, ma Microsoft.FeatureManagement include altri filter:
+The project demonstrates the use of `PercentageFilter`, but Microsoft.FeatureManagement includes other filters:
 
-- **PercentageFilter**: Abilita la feature per una percentuale casuale di utenti
-- **TimeWindowFilter**: Abilita la feature solo in specifiche finestre temporali
-- **TargetingFilter**: Abilita la feature per specifici utenti o gruppi
-- **ContextualTargetingFilter**: Targeting avanzato con contesto personalizzato
+- **PercentageFilter**: Enables the feature for a random percentage of users
+- **TimeWindowFilter**: Enables the feature only in specific time windows
+- **TargetingFilter**: Enables the feature for specific users or groups
+- **ContextualTargetingFilter**: Advanced targeting with custom context
 
-## Comportamento del PercentageFilter
+## PercentageFilter Behavior
 
-Il `PercentageFilter` valuta la feature **ad ogni richiesta** in modo indipendente. Questo può portare a comportamenti "inconsistenti" visibili nella demo:
+The `PercentageFilter` evaluates the feature **on every request** independently. This can lead to "inconsistent" behaviors visible in the demo:
 
-- Il link "Gamma" può apparire nel menu ma dare 404 quando cliccato
-- Il link può non apparire nel menu ma funzionare dalla pagina Features
-- Ogni valutazione di `IsEnabledAsync()` è indipendente
+- The "Gamma" link may appear in the menu but return 404 when clicked
+- The link may not appear in the menu but work from the Features page
+- Each `IsEnabledAsync()` evaluation is independent
 
-Questo comportamento è intenzionale nella demo per mostrare come funziona il filter e l'importanza di capire quando usarlo.
+This behavior is intentional in the demo to show how the filter works and the importance of understanding when to use it.
 
-## Esecuzione del Progetto
+## Running the Project
 
 ```bash
 cd FeatureFlagsMvc
 dotnet run
 ```
 
-Naviga su:
+Navigate to:
 - `/` - Home page
-- `/Features` - Pagina principale della demo con spiegazioni
-- `/Features/AlfaFeature` - Feature con flag booleana (abilitata)
-- `/Features/BetaFeature` - Feature con flag booleana (disabilitata, restituisce 404)
-- `/Features/GammaFeature` - Feature con PercentageFilter al 50% (comportamento casuale)
+- `/Features` - Main demo page with explanations
+- `/Features/AlfaFeature` - Feature with boolean flag (enabled)
+- `/Features/BetaFeature` - Feature with boolean flag (disabled, returns 404)
+- `/Features/GammaFeature` - Feature with PercentageFilter at 50% (random behavior)
 
-## Riferimenti
+## References
 
 - [Microsoft.FeatureManagement Documentation](https://learn.microsoft.com/en-us/azure/azure-app-configuration/use-feature-flags-dotnet-core)
 - [Feature Management GitHub Repository](https://github.com/microsoft/FeatureManagement-Dotnet)
 
-## Autore
+## Author
 [Nicola Iarocci](https://nicolaiarocci.com)

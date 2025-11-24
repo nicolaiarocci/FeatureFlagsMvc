@@ -137,10 +137,38 @@ This behavior is intentional in the demo to show how the filter works and the im
 
 ## Running the Project
 
+### Using .NET CLI
+
 ```bash
 cd FeatureFlagsMvc
 dotnet run
 ```
+
+### Using Docker
+
+Build the Docker image:
+
+```bash
+docker build -t featureflagsmvc .
+```
+
+Run the container:
+
+```bash
+docker run -p 8080:8080 -p 8081:8081 featureflagsmvc
+```
+
+Run with custom environment:
+
+```bash
+docker run -p 8080:8080 -p 8081:8081 \
+  -e ASPNETCORE_ENVIRONMENT=Development \
+  featureflagsmvc
+```
+
+The application will be available at `http://localhost:8080`
+
+### Navigation
 
 Navigate to:
 - `/` - Home page
